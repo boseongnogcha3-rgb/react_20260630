@@ -1,0 +1,124 @@
+#header{
+
+    @include position-fixed;
+    z-index: 100;
+
+    .header_inner{
+        @include flex-between;
+        background-color: rgba(166,99,99,0.1);
+        backdrop-filter: blur(15px);
+        padding: 1rem;
+
+        .header_logo{
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1;
+
+
+
+            em{
+                display: block;
+                font-size: 0.8rem;
+                text-transform: capitalize;
+            }
+        }
+        .header_nav{
+             @media(max-width:800px){
+                display: none;
+
+                &.show{
+                    display: block;
+                    ul{
+                        position: absolute;
+                        right: 0;
+                        top: 60px;
+                        width: 100px;
+                        li{
+                            display: block;
+                            width: 100%;
+                            
+                            a{
+                                width: 100%;
+                                text-align: right;
+                                 background-color: rgba(166,99,99,0.1);
+                                 backdrop-filter: blur(15px);
+
+                            }
+                        }
+                    }
+                }
+            }
+
+            ul{
+
+                li{
+                    display: inline;
+                    a{
+                        display: inline-block;
+                        font-size: 14px;
+                        padding: 14px;
+                        position: relative;
+
+                        &::before{
+                            content: "";
+                            position: absolute;
+                            left: 8px;
+                            bottom: 10px;
+                            width: 80%;
+                            height: 1px;
+                            background-color: var(--black);
+                            transform: scaleX(0);
+                            transition: 0.3s;
+                        }
+                        &:hover:before{
+                            transform: scaleX(1);
+                        }
+                    }
+                }
+            }
+        }
+        .header_ham{
+            display: none;
+            width: 40px;
+            height: 20px;
+            // background-color: #aaa;
+            cursor: pointer;
+
+
+            @media(max-width:800px){
+                display: block;
+            }
+
+            span{
+                display: block;
+                width: 100%;
+                height: 2px;
+                background-color: var(--black);
+                margin-top: 9px;
+                position: relative;
+
+                &::before{
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 2px;
+                    left: 0;
+                    top: 7px;
+                    background-color: var(--black);
+
+
+                }
+                &::after{
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 2px;
+                    right: 0;
+                    bottom: 7px;
+                    background-color: var(--black);
+                }
+            }
+        }
+    }
+}
